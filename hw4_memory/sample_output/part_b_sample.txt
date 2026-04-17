@@ -1,0 +1,26 @@
+=== Part B: Fork and Address Space Isolation ===
+
+Before fork:
+  global_var = 100 @ 0x55d4a1b04010
+  heap_var   = 200 @ 0x55d4a1b052a0
+
+--- Child Process (PID = 12346) ---
+After modification:
+  global_var = 999 @ 0x55d4a1b04010
+  heap_var   = 888 @ 0x55d4a1b052a0
+Child [heap]: 55d4a1b05000-55d4a1b26000 rw-p 00000000 00:00 0  [heap]
+
+--- Parent Process (PID = 12345) ---
+After child exits:
+  global_var = 100 @ 0x55d4a1b04010  ← UNCHANGED!
+  heap_var   = 200 @ 0x55d4a1b052a0  ← UNCHANGED!
+Parent [heap]: 55d4a1b05000-55d4a1b26000 rw-p 00000000 00:00 0  [heap]
+
+--- Analysis ---
+Virtual addresses: SAME (both processes see 0x55d4a1b04010 for global_var)
+Values: DIFFERENT (child changed to 999, parent still 100)
+Conclusion: fork() creates a new address space. Same virtual addresses
+map to DIFFERENT physical frames. Each process has its own private copy.
+
+NOTE: Your PIDs and addresses WILL be different. The key observation is:
+same addresses, different values.

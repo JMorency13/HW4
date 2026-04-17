@@ -1,0 +1,20 @@
+=== Part A: Address Space Layout ===
+
+--- Variable Addresses ---
+Code  (main):       0x556459941269
+Data  (global_var): 0x556459944010
+Heap  (heap_ptr):   0x5564599452a0
+Stack (local_var):  0x7eac73d29fdc
+
+Observation: Code < Data < Heap < ... < Stack ✓
+Page size: 4096 bytes
+
+--- Memory Map (from /proc/self/maps) ---
+556459940000-556459941000 r--p 00000000 00:11 965   /home/user/hw4/part_a
+556459941000-556459942000 r-xp 00001000 00:11 965   /home/user/hw4/part_a  ← Code
+556459944000-556459945000 rw-p 00003000 00:11 965   /home/user/hw4/part_a  ← Data
+556459945000-556459966000 rw-p 00000000 00:00 0     [heap]
+7f8a1c200000-7f8a1c228000 r--p 00000000 00:11 57   /usr/lib/.../libc.so.6
+7eac7352e000-7eac73d2e000 rw-p 00000000 00:00 0     [stack]
+
+NOTE: Your addresses WILL be different (ASLR). The ordering should be the same.
